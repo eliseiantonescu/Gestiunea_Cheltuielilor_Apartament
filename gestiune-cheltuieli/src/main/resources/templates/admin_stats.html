@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistici Financiare</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0d1117; color: #c9d1d9; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #58a6ff; text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 20px; }
+
+        /* STILURI TITLURI SECȚIUNI */
+        .section-title {
+            color: #f0f6fc;
+            margin-top: 40px;
+            border-left: 5px solid #238636; /* Verde simplu stânga pentru cele simple */
+            padding-left: 15px;
+            font-size: 1.5em;
+        }
+
+        /* AICI AM MODIFICAT PENTRU TINE: CHENAR COMPLET GALBEN */
+        .complex-title {
+            border: 2px solid #d29922; /* Chenar complet */
+            background-color: rgba(210, 153, 34, 0.1); /* Ușor fundal gălbui */
+            color: #d29922;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center; /* Centrat */
+            border-left: 2px solid #d29922; /* Resetăm stilul vechi */
+        }
+
+        .stats-grid { display: flex; gap: 30px; margin-top: 20px; flex-wrap: wrap; }
+        .card { flex: 1; min-width: 300px; background: #161b22; padding: 20px; border-radius: 10px; border: 1px solid #30363d; }
+
+        h2 { margin-top: 0; font-size: 1.1em; color: #8b949e; border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #21262d; font-size: 0.9em; }
+        th { color: #8b949e; text-transform: uppercase; font-size: 0.8em; }
+
+        .sum { color: #2ea043; font-weight: bold; text-align: right; }
+        .danger { color: #f85149; font-weight: bold; text-align: right; }
+
+        .back-btn { display: block; width: 200px; margin: 50px auto; text-align: center; padding: 12px; background: #1f6feb; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .filter-form { background: #21262d; padding: 10px; border-radius: 5px; margin-bottom: 10px; display: flex; gap: 10px; }
+        input { background: #0d1117; border: 1px solid #30363d; color: white; padding: 5px; border-radius: 3px; }
+        button { background: #d29922; color: black; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Statistici și Rapoarte Financiare</h1>
+
+    <h2 class="section-title">✅ Rapoarte Generale (Interogări Simple)</h2>
+    <div class="stats-grid">
+        <div class="card">
+            <h2>🏢 1. Total per Apartament</h2>
+            <table>
+                <tr th:each="row : ${statsGrupuri}">
+                    <td th:text="${row[0]}"></td>
+                    <td class="sum" th:text="${row[1]} + ' RON'"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="card">
+            <h2>🏆 2. Top Cheltuitori</h2>
+            <table>
+                <tr th:each="row : ${statsUseri}">
+                    <td th:text="${row[0]}"></td>
+                    <td class="sum" th:text="${row[1]} + ' RON'"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="card">
+            <h2>💳 3. Istoric Plăți</h2>
+            <table>
+                <tr th:each="row : ${istoricPlati}">
+                    <td th:text="${row[0]}"></td>
+                    <td class="sum" style="color:#58a6ff" th:text="${row[1]} + ' RON'"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="section-title complex-title">⚠️ Analiză Avansată (Interogări Complexe)</h2>
+    <div class="stats-grid">
+
+        <div class="card" style="border-color: #d29922;">
+            <h2 style="color: #d29922;">📈 4. Big Spenders (> Medie)</h2>
+            <p style="font-size:0.8em; color:#8b949e;">Useri care au cheltuit peste media globală.</p>
+            <table>
+                <tr th:each="row : ${useriPesteMedie}">
+                    <td th:text="${row[0]}"></td>
+                    <td class="sum" style="color: #d29922;" th:text="${row[1]} + ' RON'"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>💤 5. Grupuri Inactive</h2>
+            <p style="font-size:0.8em; color:#8b949e;">Apartamente care nu apar în cheltuieli.</p>
+            <ul><li th:each="g : ${grupuriPasive}" th:text="${g}"></li></ul>
+            <p th:if="${grupuriPasive.empty}" style="color:#2ea043; font-size:0.8em;">Toate active!</p>
+        </div>
+
+        <div class="card" style="border-color: #a371f7;">
+            <h2 style="color: #a371f7;">💎 6. Max per Categorie</h2>
+            <p style="font-size:0.8em; color:#8b949e;">Cea mai scumpă cumpărătură din fiecare tip.</p>
+            <table>
+                <tr th:each="row : ${maxPerCategorie}">
+                    <td th:text="${row[0]}"></td>
+                    <td class="sum" style="color: #a371f7;" th:text="${row[1]} + ' RON'"></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card" style="border-color: #f85149;">
+            <h2 style="color: #f85149;">🚨 7. Datorii Mari</h2>
+            <form action="/admin/stats" method="get" class="filter-form">
+                <input type="number" name="limitaDatorie" th:value="${limitaSelectata}" style="width: 60px;">
+                <button type="submit">Filtrează</button>
+            </form>
+            <table>
+                <tr th:each="row : ${datorniciMari}">
+                    <td th:text="${row[0]}"></td>
+                    <td class="danger" th:text="${row[1]} + ' RON'"></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <a href="/admin" class="back-btn">⬅️ Înapoi la Admin</a>
+</div>
+</body>
+</html>

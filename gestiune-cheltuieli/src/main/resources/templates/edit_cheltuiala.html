@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editare Cheltuială</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #0d1117; color: #c9d1d9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .edit-box { background: #161b22; padding: 40px; border-radius: 10px; border: 1px solid #30363d; width: 100%; max-width: 400px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+        h2 { color: #d29922; text-align: center; margin-top: 0; }
+
+        label { display: block; margin-top: 15px; color: #8b949e; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 5px; box-sizing: border-box; }
+
+        .btn-save { background-color: #238636; color: white; border: none; padding: 12px; width: 100%; margin-top: 25px; border-radius: 5px; cursor: pointer; font-size: 1.1em; font-weight: bold; }
+        .btn-cancel { display: block; text-align: center; margin-top: 15px; color: #58a6ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="edit-box">
+    <h2>✏️ Editează Cheltuiala</h2>
+
+    <form action="/cheltuieli/update" method="post">
+        <input type="hidden" name="idCheltuiala" th:value="${cheltuiala.idCheltuiala}">
+
+        <label>Descriere</label>
+        <input type="text" name="descriere" th:value="${cheltuiala.descriere}" required>
+
+        <label>Suma (RON)</label>
+        <input type="number" step="0.01" name="suma" th:value="${cheltuiala.sumaTotala}" required>
+
+        <label>Categorie</label>
+        <select name="categorie">
+            <option value="1" th:selected="${cheltuiala.idCategorie == 1}">Utilități</option>
+            <option value="2" th:selected="${cheltuiala.idCategorie == 2}">Mâncare</option>
+            <option value="3" th:selected="${cheltuiala.idCategorie == 3}">Chirie</option>
+            <option value="4" th:selected="${cheltuiala.idCategorie == 4}">Internet</option>
+            <option value="5" th:selected="${cheltuiala.idCategorie == 5}">Diverse</option>
+        </select>
+
+        <button type="submit" class="btn-save">Salvează Modificările</button>
+    </form>
+
+    <a href="/details" class="btn-cancel">Renunță</a>
+</div>
+
+</body>
+</html>

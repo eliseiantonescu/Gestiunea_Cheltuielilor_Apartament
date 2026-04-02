@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0d1117; color: #c9d1d9; padding: 20px; }
+        .container { max-width: 1300px; margin: 0 auto; } /* Am mărit puțin containerul să aibă loc */
+
+        h1 { color: #f85149; text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 20px; }
+
+        .dashboard-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .section { flex: 1; min-width: 450px; background: #161b22; padding: 20px; border-radius: 10px; border: 1px solid #30363d; }
+
+        /* --- TABELE (AICI AM MODIFICAT) --- */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 30px; table-layout: fixed; /* Forțează coloane egale/controlate */ }
+
+        /* Am micșorat font-ul la 0.85em și padding-ul la 8px */
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #30363d; font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        th { background-color: #21262d; color: #8b949e; text-transform: uppercase; font-size: 0.8em; }
+
+        /* Formulare */
+        .add-form { background: #0d1117; padding: 15px; border-radius: 5px; margin-top: 20px; border: 1px solid #30363d; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; background: #161b22; border: 1px solid #30363d; color: white; border-radius: 4px; box-sizing: border-box; }
+
+        /* Butoane */
+        button.btn-add { width: 100%; background-color: #238636; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* Butoane Acțiuni - Mai mici */
+        .btn-act { padding: 4px 8px; border-radius: 4px; font-size: 0.8em; text-decoration: none; color: white; margin-right: 3px; display: inline-block; }
+        .btn-edit { background-color: #d29922; }
+        .btn-del { background-color: #f85149; }
+
+        .btn-logout { display: block; width: 200px; margin: 40px auto; text-align: center; padding: 10px; background: #f85149; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>PANOU ADMINISTRATOR</h1>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <a href="/admin/stats" style="background-color: #1f6feb; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+            📊 Vezi Statistici și Rapoarte
+        </a>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="section">
+            <h2>🏢 Grupuri (Apartamente)</h2>
+            <table>
+                <col style="width: 30%;">
+                <col style="width: 45%;">
+                <col style="width: 25%;">
+                <thead><tr><th>Nume</th><th>Descriere</th><th>Acțiuni</th></tr></thead>
+                <tbody>
+                <tr th:each="grup : ${listaGrupuri}">
+                    <td th:text="${grup.numeGrup}" style="font-weight: bold; color: #f0f6fc;"></td>
+                    <td th:text="${grup.descriere}" title="${grup.descriere}"></td>
+                    <td>
+                        <a th:href="@{/admin/edit-grup/{id}(id=${grup.idGrup})}" class="btn-act btn-edit">Edit</a>
+                        <a th:href="@{/admin/delete-grup/{id}(id=${grup.idGrup})}" class="btn-act btn-del" onclick="return confirm('Sigur?')">Sterge</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="add-form">
+                <span style="font-weight: bold; display:block; margin-bottom:10px;">➕ Adaugă Grup</span>
+                <form action="/admin/add-grup" method="post">
+                    <input type="text" name="numeGrup" placeholder="Nume (ex: Ap 22)" required>
+                    <input type="text" name="descriere" placeholder="Descriere" required>
+                    <button type="submit" class="btn-add">Creează Grup</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>👥 Utilizatori</h2>
+            <table>
+                <col style="width: 20%;"> <col style="width: 25%;"> <col style="width: 15%;"> <col style="width: 20%;"> <col style="width: 20%;"> <thead><tr><th>Nume</th><th>Email</th><th>Tel</th><th>Apartament</th><th>Acțiuni</th></tr></thead>
+                <tbody>
+                <tr th:each="row : ${listaUtilizatoriComplexa}">
+                    <td th:text="${row[1]}" style="font-weight: bold;"></td>
+                    <td th:text="${row[2]}" th:title="${row[2]}"></td>
+                    <td th:text="${row[3]}"></td>
+                    <td th:text="${row[4]}" style="color: #58a6ff;"></td>
+                    <td>
+                        <a th:href="@{/admin/edit-user/{id}(id=${row[0]})}" class="btn-act btn-edit">Edit</a>
+                        <a th:href="@{/admin/delete/{id}(id=${row[0]})}" class="btn-act btn-del">Sterge</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="add-form">
+                <span style="font-weight: bold; display:block; margin-bottom:10px;">➕ Adaugă Utilizator</span>
+                <form action="/admin/add-user" method="post">
+                    <input type="text" name="nume" placeholder="Nume Complet" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="text" name="telefon" placeholder="Telefon" required>
+                    <select name="idGrup">
+                        <option th:each="g : ${listaGrupuri}" th:value="${g.idGrup}" th:text="${g.numeGrup}"></option>
+                    </select>
+                    <button type="submit" class="btn-add">Înregistrează User</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <a href="/" class="btn-logout">Deconectare</a>
+</div>
+</body>
+</html>

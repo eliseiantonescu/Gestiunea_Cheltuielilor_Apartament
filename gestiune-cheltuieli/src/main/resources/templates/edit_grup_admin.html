@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"> <title>Editare Grup</title>
+    <style>
+        body { background-color: #0d1117; color: #c9d1d9; font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .box { background: #161b22; padding: 30px; border-radius: 10px; border: 1px solid #30363d; width: 400px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #0d1117; border: 1px solid #30363d; color: white; }
+        button { width: 100%; padding: 10px; background: #d29922; color: black; font-weight: bold; border: none; cursor: pointer; }
+        a { display: block; text-align: center; margin-top: 15px; color: #58a6ff; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2 style="text-align: center; color: #d29922;">Editare Grup</h2>
+    <form action="/admin/update-grup" method="post">
+        <input type="hidden" name="idGrup" th:value="${grup.idGrup}">
+
+        <label>Nume Grup</label>
+        <input type="text" name="numeGrup" th:value="${grup.numeGrup}" required>
+
+        <label>Descriere</label>
+        <input type="text" name="descriere" th:value="${grup.descriere}" required>
+
+        <button type="submit">Salvează Modificările</button>
+    </form>
+    <a href="/admin">Anulează</a>
+</div>
+</body>
+</html>

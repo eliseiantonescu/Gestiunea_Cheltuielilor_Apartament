@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Gestiune Cheltuieli</title>
+
+    <style>
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #0d1117; /* Deep Navy Black */
+            color: #c9d1d9; /* Text alb-cenușiu */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: #161b22; /* Card de fundal */
+            padding: 45px 35px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 150, 255, 0.2);
+            border: 1px solid #30363d;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .login-box:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            color: #58a6ff;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8b949e;
+            font-size: 0.9em;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background-color: #0d1117;
+            color: #f0f6fc;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #58a6ff;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background-color: #238636;
+            color: white;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+        }
+        button:hover {
+            background-color: #2ea043;
+        }
+        /* Stiluri pentru Mesaje */
+        .message-box {
+            margin: 30px 0; /* NOU: 30px spațiu sus și jos */
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .message-box p {
+            margin: 0;
+            font-size: 1em;
+        }
+        .error {
+            background-color: #6d1c25;
+            color: #ffb4a6;
+            border: 1px solid #8e2f39;
+        }
+        .success {
+            background-color: #1a4f21;
+            color: #4cd458;
+            border: 1px solid #238636;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>GESTIUNE CHELTUIERI AUTENTIFICARE</h1>
+
+    <div th:if="${numeUtilizator}" class="message-box success">
+        <p th:text="${numeUtilizator}"></p>
+    </div>
+
+    <div th:if="${loginError}" class="message-box error">
+        <p th:text="${loginError}"></p>
+    </div>
+    <div th:if="${emailError}" class="message-box error" th:text="${emailError}"></div>
+
+
+    <form action="/login" method="post">
+
+        <div class="form-group">
+            <label for="email">ADRESĂ DE EMAIL:</label>
+            <input type="email" id="email" name="email" required th:value="${email}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">PAROLĂ:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <button type="submit">AUTENTIFICARE</button>
+    </form>
+
+</div>
+</body>
+</html>
